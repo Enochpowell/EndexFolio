@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>ENDEX — Scroll Experience V2</title>
+<meta name="description" content="An interactive portfolio prototype for creative direction, brand identity and motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101114;--ink:#f1f0eb;--muted:#9fa1a5;--accent:#d6fb61;--line:#34353a;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:21px clamp(20px,4vw,70px);mix-blend-mode:difference}.logo{font:800 1.1rem "Manrope",sans-serif;letter-spacing:-.08em}.top a:last-child{font-size:.8rem;border-bottom:1px solid currentColor;padding-bottom:4px}.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}.hero{height:160svh;position:relative}.hero-inner{height:100svh;position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;padding:14vh clamp(20px,5vw,90px) 8vh;overflow:hidden}.eyebrow{display:flex;align-items:center;gap:13px;text-transform:uppercase;letter-spacing:.19em;font-size:.7rem;color:var(--accent)}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.hero h1{font:800 clamp(5rem,13.2vw,16rem)/.83 "Manrope",sans-serif;letter-spacing:-.105em;margin:4vh 0 1.7vh;transform-origin:15% 60%;will-change:transform}.hero h1 span{display:block}.hero h1 span:last-child{padding-left:14vw;color:var(--accent)}.hero-foot{display:flex;justify-content:space-between;gap:20px;align-items:end;font-size:clamp(.9rem,1.5vw,1.4rem);max-width:100%;line-height:1.35}.hero-foot p{max-width:360px}.scroll-cue{color:var(--muted);font-size:.75rem;letter-spacing:.1em}.marquee{position:relative;overflow:hidden;border-block:1px solid var(--line);padding:23px 0;white-space:nowrap;text-transform:uppercase;font:700 clamp(1rem,2vw,2rem) "Manrope",sans-serif}.marquee-track{display:flex;gap:36px;width:max-content;will-change:transform}.marquee em{color:var(--accent);font-style:normal}.intro{min-height:100svh;display:grid;align-items:center;padding:15vh clamp(20px,7vw,120px)}.intro p{font:600 clamp(2.1rem,5.8vw,7rem)/1.14 "Manrope",sans-serif;letter-spacing:-.06em;max-width:1100px}.intro .dim{color:#55575c}.work{padding:10vh clamp(20px,5vw,90px) 25vh}.section-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:7vh}.section-head h2{font:700 clamp(2.3rem,5vw,5.8rem) "Manrope",sans-serif;letter-spacing:-.07em;margin:0}.section-head small{color:var(--muted)}.project{position:relative;margin:0 0 14vh;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.project:nth-of-type(2n){direction:rtl}.project:nth-of-type(2n)>*{direction:ltr}.project-visual{aspect-ratio:1.15;overflow:hidden;border-radius:5px;display:grid;place-items:center;position:relative;background:#252832;isolation:isolate}.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent,#0003);pointer-events:none}.project-visual .oversize{font:800 clamp(4rem,12vw,14rem)/.75 "Manrope",sans-serif;letter-spacing:-.12em;transform:rotate(-13deg) scale(1.1);transition:transform 850ms var(--ease)}.project:hover .oversize{transform:rotate(-5deg) scale(1.19)}.project:nth-of-type(2) .project-visual{background:#d2ea9b;color:#132012}.project:nth-of-type(3) .project-visual{background:#4a56a1;color:#fef6e5}.project:nth-of-type(4) .project-visual{background:#b96950;color:#24130f}.project-copy small{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.project-copy h3{font:700 clamp(3rem,6vw,7rem)/.95 "Manrope",sans-serif;letter-spacing:-.08em;margin:25px 0}.project-copy p{max-width:440px;color:#bfc0c4;line-height:1.6;font-size:1rem}.project-copy .tag{font-size:.8rem;border:1px solid var(--line);border-radius:100px;display:inline-block;padding:9px 15px;margin-top:20px}.outro{min-height:95svh;padding:14vh clamp(20px,5vw,90px);background:var(--accent);color:#141611;display:flex;flex-direction:column;justify-content:space-between}.outro .overline{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}.outro a{font:800 clamp(3.1rem,10vw,12rem)/.97 "Manrope",sans-serif;letter-spacing:-.095em;word-break:break-word}.outro footer{display:flex;justify-content:space-between;gap:25px;font-size:.8rem}.reveal{opacity:0;transform:translate3d(0,70px,0);transition:transform 1s var(--ease),opacity 1s var(--ease)}.reveal.visible{transform:none;opacity:1}.split-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}.split-word>span{display:inline-block;transform:translateY(105%);transition:transform 1.05s var(--ease)}.visible .split-word>span{transform:translateY(0)}.cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--accent);z-index:80;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);opacity:0}@media(hover:hover){.cursor{opacity:1}}@media(max-width:760px){.hero{height:125svh}.hero h1{font-size:17vw}.hero h1 span:last-child{padding-left:10vw}.hero-foot{flex-direction:column;align-items:start}.intro{min-height:70svh}.project,.project:nth-of-type(2n){display:flex;flex-direction:column;direction:ltr;align-items:stretch;gap:22px;margin-bottom:11vh}.project-visual{aspect-ratio:1.04}.outro{min-height:75svh}.section-head{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.split-word>span{transition:none!important;transform:none!important;opacity:1!important}.cursor{display:none}.hero h1{will-change:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div><div class="cursor" id="cursor"></div>
+<nav class="top"><a class="logo" href="#home" aria-label="Endex home">ENDEX®</a><a href="#contact">LET'S TALK ↗</a></nav>
+<header id="home" class="hero"><div class="hero-inner">
+ <div class="eyebrow">Independent creative practice · Scroll experience prototype</div>
+ <h1 id="hero-title"><span>IDEAS</span><span>IN MOTION.</span></h1>
+ <div class="hero-foot"><p>Brand direction, visual storytelling, digital experiences and creative technology.</p><span class="scroll-cue">SCROLL TO EXPLORE ↓</span></div>
+</div></header>
+<div class="marquee" aria-label="Brand design, motion, digital experiences"><div id="marquee-track" class="marquee-track"><span>BRAND DESIGN <em>✳</em> MOTION <em>✳</em> DIGITAL EXPERIENCES <em>✳</em> CREATIVE THINKING <em>✳</em></span><span aria-hidden="true">BRAND DESIGN <em>✳</em> MOTION <em>✳</em> DIGITAL EXPERIENCES <em>✳</em> CREATIVE THINKING <em>✳</em></span></div></div>
+<section class="intro"><p class="reveal" id="intro-text">I BUILD <span class="dim">EXPERIENCES THAT PEOPLE</span> FEEL, <span class="dim">REMEMBER, AND WANT TO</span> EXPLORE.</p></section>
+<main id="work" class="work"><div class="section-head"><h2>Selected work<span style="color:var(--accent)">.</span></h2><small>01 / DISCOVER</small></div><div id="projects"></div></main>
+<section id="contact" class="outro"><span class="overline">Have something ambitious in mind?</span><a href="mailto:enochefejuku5@gmail.com">LET'S MAKE<br>IT REAL ↗</a><footer><span>ENDEX — CREATIVE PORTFOLIO</span><span>Abuja / Worldwide</span><a href="#home">BACK TO TOP ↑</a></footer></section>
+<script>
+// Replace sample placeholders with your real project titles, descriptions and image URLs.
+// For each project, replace image:null with an image path, e.g. "assets/project-name.webp".
+const projects=[
+ {title:"Brand worlds",type:"IDENTITY / STRATEGY",description:"A placeholder for your strongest visual identity project. Add the challenge, your contribution and the outcome.",color:"#333946",word:"01",image:null},
+ {title:"Digital stories",type:"CONTENT / DESIGN",description:"A placeholder for a campaign, social media identity or digital storytelling project.",color:"#d2ea9b",word:"02",image:null},
+ {title:"Motion studies",type:"VIDEO / MOTION",description:"A placeholder for a video editing or motion design showcase, with an optional reel link.",color:"#4a56a1",word:"03",image:null}
+];
+const root=document.getElementById("projects");
+projects.forEach((p,i)=>{
+ const card=document.createElement("article");card.className="project";
+ const visual=document.createElement("div");visual.className="project-visual";visual.style.background=p.color;
+ if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.title+" project cover";img.loading="lazy";img.style.cssText="width:100%;height:100%;object-fit:cover;position:absolute;inset:0";visual.appendChild(img)}
+ else {const label=document.createElement("span");label.className="oversize";label.textContent=p.word;visual.appendChild(label)}
+ const copy=document.createElement("div");copy.className="project-copy reveal";
+ const type=document.createElement("small");type.textContent=p.type;
+ const title=document.createElement("h3");title.textContent=p.title;
+ const desc=document.createElement("p");desc.textContent=p.description;
+ const tag=document.createElement("span");tag.className="tag";tag.textContent="VIEW CASE STUDY · COMING SOON";
+ copy.append(type,title,desc,tag);card.append(visual,copy);root.appendChild(card)
+});
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.13,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>{if(reduced)el.classList.add("visible");else io.observe(el)});
+if(!reduced){
+ const hero=document.getElementById("hero-title"),track=document.getElementById("marquee-track");
+ let raf=false;
+ function paint(){const y=window.scrollY,h=window.innerHeight,d=document.documentElement.scrollHeight-h;
+ document.getElementById("progress").style.transform="scaleX("+(d>0?Math.min(1,y/d):0)+")";
+ const t=Math.max(0,Math.min(1,y/(h*.8)));hero.style.transform="translate3d("+(-t*5)+"vw,"+(-t*18)+"vh,0) scale("+(1-t*.16)+")";
+ hero.style.opacity=String(1-t*.48);track.style.transform="translate3d("+(-((y*.17)%Math.max(1,track.scrollWidth/2)))+"px,0,0)";raf=false}
+ window.addEventListener("scroll",()=>{if(!raf){raf=true;requestAnimationFrame(paint)}},{passive:true});window.addEventListener("resize",paint);paint();
+ const c=document.getElementById("cursor");window.addEventListener("pointermove",e=>{c.style.left=e.clientX+"px";c.style.top=e.clientY+"px"},{passive:true})
+}else{document.getElementById("progress").style.display="none"}
+</script>
+</body></html>
